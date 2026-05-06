@@ -1,0 +1,276 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Exact Size Calculator</title>
+  <!-- Tailwind CSS is used for styling -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    /* Custom utility classes for drag-and-drop states */
+    .drag-active {
+      border-color: #a855f7 !important;
+      background-color: #faf5ff !important;
+    }
+    textarea {
+      resize: none;
+    }
+  </style>
+</head>
+<body class="min-h-screen bg-gray-50 text-gray-800 p-4 md:p-8 font-sans">
+  <div class="max-w-4xl mx-auto space-y-8">
+    
+    <!-- Header -->
+    <div class="text-center space-y-2">
+      <h1 class="text-3xl md:text-4xl font-bold text-gray-900 flex items-center justify-center gap-3">
+        <!-- HardDrive Icon -->
+        <svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="text-blue-600">
+          <line x1="22" y1="12" x2="2" y2="12"></line>
+          <path d="M5.45 5.11L2 12v6a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-6l-3.45-6.89A2 2 0 0 0 16.76 4H7.24a2 2 0 0 0-1.79 1.11z"></path>
+          <line x1="6" y1="16" x2="6.01" y2="16"></line>
+          <line x1="10" y1="16" x2="10.01" y2="16"></line>
+        </svg>
+        Exact Size Calculator
+      </h1>
+      <p class="text-gray-500 max-w-xl mx-auto">
+        Instantly calculate the exact digital footprint of your text snippets, documents, images, and other files.
+      </p>
+    </div>
+
+    <div class="grid md:grid-cols-2 gap-6">
+      
+      <!-- Text Calculator Section -->
+      <div class="bg-white rounded-2xl shadow-sm border border-gray-100 p-6 flex flex-col h-full">
+        <div class="flex items-center gap-2 mb-4">
+          <!-- Type Icon -->
+          <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="text-blue-500">
+            <polyline points="4 7 4 4 20 4 20 7"></polyline>
+            <line x1="9" y1="20" x2="15" y2="20"></line>
+            <line x1="12" y1="4" x2="12" y2="20"></line>
+          </svg>
+          <h2 class="text-xl font-semibold">Text Size</h2>
+        </div>
+        
+        <p class="text-sm text-gray-500 mb-4">
+          Type or paste text below to see its exact size in bytes.
+        </p>
+
+        <textarea
+          id="textInput"
+          placeholder="Start typing here..."
+          class="w-full flex-grow min-h-[200px] p-4 bg-gray-50 border border-gray-200 rounded-xl focus:ring-2 focus:ring-blue-500 focus:border-blue-500 transition-all outline-none"
+        ></textarea>
+
+        <div class="mt-6 p-4 bg-blue-50 rounded-xl border border-blue-100 flex justify-between items-center">
+          <div>
+            <p class="text-sm text-blue-600 font-medium">Exact Text Size</p>
+            <p id="exactTextSize" class="text-2xl font-bold text-blue-900">0 Bytes</p>
+          </div>
+          <div class="text-right">
+            <p class="text-sm text-blue-600 font-medium">Formatted</p>
+            <p id="formattedTextSize" class="text-lg font-semibold text-blue-800">0 Bytes</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- File Calculator Section -->
+      <div class="bg-white rounded-2xl shadow-sm border border-gray-100 p-6 flex flex-col h-full">
+        <div class="flex items-center gap-2 mb-4">
+          <!-- File Icon -->
+          <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="text-purple-500">
+            <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path>
+            <polyline points="14 2 14 8 20 8"></polyline>
+            <line x1="16" y1="13" x2="8" y2="13"></line>
+            <line x1="16" y1="17" x2="8" y2="17"></line>
+            <polyline points="10 9 9 9 8 9"></polyline>
+          </svg>
+          <h2 class="text-xl font-semibold">File Size</h2>
+        </div>
+
+        <p class="text-sm text-gray-500 mb-4">
+          Upload any file (image, document, video) to check its precise size.
+        </p>
+
+        <!-- Drag & Drop Area (Visible when no file is selected) -->
+        <div
+          id="dropZone"
+          class="flex-grow border-2 border-dashed border-gray-300 rounded-xl flex flex-col items-center justify-center p-8 transition-colors hover:border-purple-400 hover:bg-gray-50 cursor-pointer"
+        >
+          <!-- Upload Cloud Icon -->
+          <svg id="uploadIcon" xmlns="http://www.w3.org/2000/svg" width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="text-gray-400 mb-4 transition-colors">
+            <polyline points="16 16 12 12 8 16"></polyline>
+            <line x1="12" y1="12" x2="12" y2="21"></line>
+            <path d="M20.39 18.39A5 5 0 0 0 18 9h-1.26A8 8 0 1 0 3 16.3"></path>
+            <polyline points="16 16 12 12 8 16"></polyline>
+          </svg>
+          <p class="text-gray-600 font-medium text-center">Click to browse or drag & drop a file here</p>
+          <p class="text-sm text-gray-400 mt-2 text-center">Supports any file type</p>
+          <input type="file" id="fileInput" class="hidden" />
+        </div>
+
+        <!-- File Info Area (Visible when a file is selected) -->
+        <div id="fileInfoArea" class="hidden flex-grow flex-col">
+          <div class="flex-grow border rounded-xl p-6 bg-gray-50 flex flex-col items-center justify-center relative">
+            <button 
+              id="clearFileBtn"
+              class="absolute top-3 right-3 p-1.5 bg-gray-200 text-gray-600 rounded-full hover:bg-gray-300 transition-colors"
+              title="Clear file"
+            >
+              <!-- X Icon -->
+              <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <line x1="18" y1="6" x2="6" y2="18"></line>
+                <line x1="6" y1="6" x2="18" y2="18"></line>
+              </svg>
+            </button>
+            
+            <!-- File Text Icon -->
+            <svg xmlns="http://www.w3.org/2000/svg" width="64" height="64" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="text-purple-400 mb-4">
+              <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path>
+              <polyline points="14 2 14 8 20 8"></polyline>
+              <line x1="16" y1="13" x2="8" y2="13"></line>
+              <line x1="16" y1="17" x2="8" y2="17"></line>
+              <polyline points="10 9 9 9 8 9"></polyline>
+            </svg>
+            
+            <p id="fileName" class="font-medium text-gray-800 text-center max-w-[250px] truncate" title="filename.txt"></p>
+            <p id="fileType" class="text-sm text-gray-500 mt-1"></p>
+          </div>
+        </div>
+
+        <div class="mt-6 p-4 bg-purple-50 rounded-xl border border-purple-100 flex justify-between items-center">
+          <div>
+            <p class="text-sm text-purple-600 font-medium">Exact File Size</p>
+            <p id="exactFileSize" class="text-2xl font-bold text-purple-900">0 Bytes</p>
+          </div>
+          <div class="text-right">
+            <p class="text-sm text-purple-600 font-medium">Formatted</p>
+            <p id="formattedFileSize" class="text-lg font-semibold text-purple-800">0 Bytes</p>
+          </div>
+        </div>
+      </div>
+
+    </div>
+    
+    <!-- Information footer -->
+    <div class="text-center text-sm text-gray-400 mt-8">
+      <p>Files are processed locally in your browser and are never uploaded to any server.</p>
+    </div>
+
+  </div>
+
+  <script>
+    // --- Helper Function ---
+    function formatBytes(bytes, decimals = 2) {
+      if (!+bytes) return '0 Bytes';
+      const k = 1024;
+      const dm = decimals < 0 ? 0 : decimals;
+      const sizes = ['Bytes', 'KB', 'MB', 'GB', 'TB'];
+      const i = Math.floor(Math.log(bytes) / Math.log(k));
+      return `${parseFloat((bytes / Math.pow(k, i)).toFixed(dm))} ${sizes[i]}`;
+    }
+
+    // --- Text Calculator Logic ---
+    const textInput = document.getElementById('textInput');
+    const exactTextSize = document.getElementById('exactTextSize');
+    const formattedTextSize = document.getElementById('formattedTextSize');
+
+    textInput.addEventListener('input', (e) => {
+      const text = e.target.value;
+      // Blob correctly calculates size taking multi-byte UTF-8 characters (like emojis) into account
+      const sizeInBytes = new Blob([text]).size; 
+      
+      exactTextSize.textContent = `${sizeInBytes.toLocaleString()} Bytes`;
+      formattedTextSize.textContent = formatBytes(sizeInBytes);
+    });
+
+    // --- File Calculator Logic ---
+    const dropZone = document.getElementById('dropZone');
+    const fileInput = document.getElementById('fileInput');
+    const uploadIcon = document.getElementById('uploadIcon');
+    
+    const fileInfoArea = document.getElementById('fileInfoArea');
+    const fileNameDisplay = document.getElementById('fileName');
+    const fileTypeDisplay = document.getElementById('fileType');
+    const clearFileBtn = document.getElementById('clearFileBtn');
+    
+    const exactFileSize = document.getElementById('exactFileSize');
+    const formattedFileSize = document.getElementById('formattedFileSize');
+
+    let currentFile = null;
+
+    function processFile(file) {
+      if (!file) return;
+      currentFile = file;
+
+      // Update UI state
+      dropZone.classList.add('hidden');
+      fileInfoArea.classList.remove('hidden');
+      fileInfoArea.classList.add('flex');
+
+      // Set file info text
+      fileNameDisplay.textContent = file.name;
+      fileNameDisplay.title = file.name;
+      fileTypeDisplay.textContent = file.type || 'Unknown Type';
+
+      // Set file size
+      exactFileSize.textContent = `${file.size.toLocaleString()} Bytes`;
+      formattedFileSize.textContent = formatBytes(file.size);
+    }
+
+    function clearFile(e) {
+      if (e) e.stopPropagation();
+      currentFile = null;
+      fileInput.value = ''; // Reset input
+
+      // Update UI state
+      dropZone.classList.remove('hidden');
+      fileInfoArea.classList.add('hidden');
+      fileInfoArea.classList.remove('flex');
+
+      // Reset text
+      exactFileSize.textContent = '0 Bytes';
+      formattedFileSize.textContent = '0 Bytes';
+    }
+
+    // Click to upload
+    dropZone.addEventListener('click', () => {
+      fileInput.click();
+    });
+
+    fileInput.addEventListener('change', (e) => {
+      if (e.target.files.length > 0) {
+        processFile(e.target.files[0]);
+      }
+    });
+
+    clearFileBtn.addEventListener('click', clearFile);
+
+    // Drag and Drop Events
+    dropZone.addEventListener('dragover', (e) => {
+      e.preventDefault();
+      dropZone.classList.add('drag-active');
+      uploadIcon.classList.remove('text-gray-400');
+      uploadIcon.classList.add('text-purple-500');
+    });
+
+    dropZone.addEventListener('dragleave', (e) => {
+      e.preventDefault();
+      dropZone.classList.remove('drag-active');
+      uploadIcon.classList.add('text-gray-400');
+      uploadIcon.classList.remove('text-purple-500');
+    });
+
+    dropZone.addEventListener('drop', (e) => {
+      e.preventDefault();
+      dropZone.classList.remove('drag-active');
+      uploadIcon.classList.add('text-gray-400');
+      uploadIcon.classList.remove('text-purple-500');
+
+      if (e.dataTransfer.files.length > 0) {
+        processFile(e.dataTransfer.files[0]);
+      }
+    });
+
+  </script>
+</body>
+</html>
